@@ -3,7 +3,7 @@
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.techcity.isp.BuildConfig
+import bd.net.techcity.customer.BuildConfig
 import com.techcity.isp.update.AppReleaseInfo
 import com.techcity.isp.update.InAppUpdateManager
 import com.techcity.isp.update.UpdateUiState
@@ -60,7 +60,7 @@ class MainViewModel(
             updateManager.downloadAndInstallApk(
                 apkUrl = apkUrl,
                 versionName = release.versionName,
-                onProgress = { progress ->
+                onProgress = { progress: Int ->
                     _updateUiState.update { current ->
                         if (current is UpdateUiState.Downloading) {
                             current.copy(progress = progress.coerceIn(0, 100))
@@ -73,7 +73,7 @@ class MainViewModel(
                     _updateUiState.value = UpdateUiState.ReadyToInstall(release)
                     updateManager.launchPackageInstaller()
                 },
-                onError = { message ->
+                onError = { message: String ->
                     _updateUiState.value = UpdateUiState.Error(message)
                 }
             )

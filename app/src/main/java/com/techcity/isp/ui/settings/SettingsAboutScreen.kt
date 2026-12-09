@@ -12,7 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.techcity.isp.BuildConfig
+import bd.net.techcity.customer.BuildConfig
 import com.techcity.isp.ui.main.MainViewModel
 import com.techcity.isp.ui.update.AppUpdateSection
 import com.techcity.isp.ui.update.rememberUpdateScreenState
