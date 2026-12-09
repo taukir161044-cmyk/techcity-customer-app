@@ -87,10 +87,12 @@ suspend fun fetchLatestGitHubRelease(
                 }
             }
 
-            val parsedVersionCode = tagName.split(".")
-                .mapNotNull { it.toIntOrNull() }
-                .fold(0) { acc, part -> acc * 100 + part }
-                .takeIf { it > 0 } ?: 1
+            val plusCode = tagName.substringAfter("+", "").toIntOrNull()
+    val parsedVersionCode = plusCode ?: tagName.substringBefore("+")
+        .split(".")
+        .mapNotNull { it.toIntOrNull() }
+        .fold(0) { acc, part -> acc * 100 + part }
+        .takeIf { it > 0 } ?: 1
 
             Result.success(
                 ReleaseInfo(
