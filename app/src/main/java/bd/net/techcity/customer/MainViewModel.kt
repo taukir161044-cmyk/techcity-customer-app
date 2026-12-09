@@ -1,11 +1,18 @@
-package bd.net.techcity.customer
+﻿package bd.net.techcity.customer
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import bd.net.techcity.customer.core.InAppUpdateManager
+import bd.net.techcity.customer.core.ReleaseInfo
+import bd.net.techcity.customer.core.UpdateState
+import bd.net.techcity.customer.core.fetchLatestGitHubRelease
 import bd.net.techcity.customer.data.api.ApiResult
 import bd.net.techcity.customer.data.api.AppConfigDto
 import bd.net.techcity.customer.data.api.CustomerDto
 import bd.net.techcity.customer.data.api.LoginData
+import com.techcity.isp.update.AppReleaseInfo
+import com.techcity.isp.update.UpdateNotificationHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,6 +42,9 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _refreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = _refreshing.asStateFlow()
+
+    private val _updateState = MutableStateFlow<UpdateState>(UpdateState.Idle)
+    val updateState: StateFlow<UpdateState> = _updateState.asStateFlow()
 
     private var unlocked = false
 
@@ -75,6 +85,69 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
                 return@launch
             }
             loadMe()
+        }
+    }
+
+    fun checkGitHubUpdateAndNotify(appContext: Context) {
+        viewModelScope.launch {
+            _updateState.value = UpdateState.Checking
+            fetchLatestGitHubRelease(
+                ownerRepo = "taukir161044-cmyk/techcity-customer-app"
+            ).onSuccess { release ->
+                if (release.versionCode > BuildConfig.VERSION_CODE) {
+                    val notifRelease = AppReleaseInfo(
+                        tagName = release.versionName,
+                        versionCode = release.versionCode,
+                        versionName = release.versionName,
+                        apkDownloadUrl = release.apkUrl,
+                        releaseNotes = release.notes.orEmpty(),
+                        isUpdateAvailable = true,
+                    )
+                    UpdateNotificationHelper.showMandatoryUpdateNotification(appContext, notifRelease)
+                    _updateState.value = UpdateState.Available(release.copy(forceUpdate = true))
+                } else {
+                    UpdateNotificationHelper.cancelNotification(appContext)
+                    _updateState.value = UpdateState.Idle
+                }
+            }.onFailure { err ->
+                _updateState.value = UpdateState.Error(err.message ?: "Update check failed")
+            }
+        }
+    }
+
+    fun runAutoUpdateFromRelease(appContext: Context, updateManager: InAppUpdateManager, info: ReleaseInfo) {
+        viewModelScope.launch {
+            val notifRelease = AppReleaseInfo(
+                tagName = info.versionName,
+                versionCode = info.versionCode,
+                versionName = info.versionName,
+                apkDownloadUrl = info.apkUrl,
+                releaseNotes = info.notes.orEmpty(),
+                isUpdateAvailable = true,
+            )
+
+            _updateState.value = UpdateState.Downloading(0)
+            UpdateNotificationHelper.showDownloadProgressNotification(
+                context = appContext,
+                versionName = info.versionName,
+                progress = 0,
+            )
+
+            updateManager.downloadAndVerify(info) { pct ->
+                _updateState.value = UpdateState.Downloading(pct)
+                UpdateNotificationHelper.showDownloadProgressNotification(
+                    context = appContext,
+                    versionName = info.versionName,
+                    progress = pct,
+                )
+            }.onSuccess { apkFile ->
+                _updateState.value = UpdateState.ReadyToInstall(apkFile)
+                UpdateNotificationHelper.showReadyToInstallNotification(appContext, notifRelease)
+                updateManager.launchInstaller(apkFile)
+            }.onFailure { err ->
+                _updateState.value = UpdateState.Error(err.message ?: "Download failed")
+                UpdateNotificationHelper.showMandatoryUpdateNotification(appContext, notifRelease)
+            }
         }
     }
 

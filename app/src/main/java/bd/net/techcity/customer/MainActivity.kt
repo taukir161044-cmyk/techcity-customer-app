@@ -13,11 +13,11 @@ import androidx.activity.viewModels
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
+import bd.net.techcity.customer.core.InAppUpdateManager
+import bd.net.techcity.customer.core.ReleaseInfo
+import bd.net.techcity.customer.core.fetchLatestGitHubRelease
 import bd.net.techcity.customer.ui.theme.TechCityTheme
-import com.techcity.isp.update.AppReleaseInfo
-import com.techcity.isp.update.InAppUpdateManager
 import com.techcity.isp.update.UpdateNotificationHelper
-import com.techcity.isp.update.fetchLatestGitHubRelease
 import kotlinx.coroutines.launch
 
 /** FragmentActivity lagbe, karon BiometricPrompt FragmentActivity chay. */
@@ -31,14 +31,18 @@ class MainActivity : FragmentActivity() {
 
     private val postNotifPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) {}
+    ) { granted ->
+        if (granted) {
+            vm.checkGitHubUpdateAndNotify(applicationContext)
+        }
+    }
 
     private var stoppedAt = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         UpdateNotificationHelper.ensureChannel(applicationContext)
-        requestNotificationPermissionIfNeeded()
+        requestNotificationPermissionAndCheckUpdate()
         enableEdgeToEdge()
         setContent {
             TechCityTheme {
@@ -65,78 +69,42 @@ class MainActivity : FragmentActivity() {
         if (stoppedAt > 0 && SystemClock.elapsedRealtime() - stoppedAt > 30_000) vm.lockNow()
     }
 
-    private fun requestNotificationPermissionIfNeeded() {
+    private fun requestNotificationPermissionAndCheckUpdate() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
             ) {
                 postNotifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                return
             }
         }
+        vm.checkGitHubUpdateAndNotify(applicationContext)
     }
 
     private fun handleAutoUpdateIntent(intent: Intent?) {
         if (intent?.action != UpdateNotificationHelper.ACTION_START_AUTO_UPDATE) return
-
-        // Consume action once so configuration changes don't re-trigger download loops
         intent.action = null
 
         val apkUrl = intent.getStringExtra(UpdateNotificationHelper.EXTRA_APK_URL)
         val versionName = intent.getStringExtra(UpdateNotificationHelper.EXTRA_VERSION_NAME).orEmpty()
         val versionCode = intent.getIntExtra(UpdateNotificationHelper.EXTRA_VERSION_CODE, 0)
-        val tagName = intent.getStringExtra(UpdateNotificationHelper.EXTRA_TAG_NAME).orEmpty()
-        val releaseNotes = intent.getStringExtra(UpdateNotificationHelper.EXTRA_RELEASE_NOTES).orEmpty()
+        val releaseNotes = intent.getStringExtra(UpdateNotificationHelper.EXTRA_RELEASE_NOTES)
 
         lifecycleScope.launch {
-            val targetRelease = if (!apkUrl.isNullOrBlank()) {
-                AppReleaseInfo(
-                    tagName = tagName,
+            val targetInfo = if (!apkUrl.isNullOrBlank()) {
+                ReleaseInfo(
                     versionCode = versionCode,
-                    versionName = versionName.ifBlank { tagName },
-                    apkDownloadUrl = apkUrl,
-                    releaseNotes = releaseNotes,
-                    isUpdateAvailable = true
+                    versionName = versionName.ifBlank { "latest" },
+                    apkUrl = apkUrl,
+                    sha256Hex = null,
+                    notes = releaseNotes,
+                    forceUpdate = true,
                 )
             } else {
-                fetchLatestGitHubRelease(
-                    currentVersionCode = BuildConfig.VERSION_CODE,
-                    owner = "taukir161044-cmyk",
-                    repo = "techcity-customer-app"
-                ).getOrNull()?.takeIf { it.isUpdateAvailable && !it.apkDownloadUrl.isNullOrBlank() }
+                fetchLatestGitHubRelease().getOrNull()?.takeIf { it.versionCode > BuildConfig.VERSION_CODE }
             } ?: return@launch
 
-            val url = targetRelease.apkDownloadUrl ?: return@launch
-
-            UpdateNotificationHelper.showDownloadProgressNotification(
-                context = applicationContext,
-                versionName = targetRelease.versionName,
-                progress = 0
-            )
-
-            updateManager.downloadAndInstallApk(
-                apkUrl = url,
-                versionName = targetRelease.versionName,
-                onProgress = { progress: Int ->
-                    UpdateNotificationHelper.showDownloadProgressNotification(
-                        context = applicationContext,
-                        versionName = targetRelease.versionName,
-                        progress = progress
-                    )
-                },
-                onDownloaded = {
-                    UpdateNotificationHelper.showReadyToInstallNotification(
-                        context = applicationContext,
-                        release = targetRelease
-                    )
-                    updateManager.launchPackageInstaller()
-                },
-                onError = { _ ->
-                    UpdateNotificationHelper.showMandatoryUpdateNotification(
-                        context = applicationContext,
-                        release = targetRelease
-                    )
-                }
-            )
+            vm.runAutoUpdateFromRelease(applicationContext, updateManager, targetInfo)
         }
     }
 }
