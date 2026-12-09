@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">টেক সিটি কমিউনিকেশনস</string>
+    <string name="loading">লোড হচ্ছে…</string>
+
+    <string name="login_title">লগইন</string>
+    <string name="login_subtitle">আপনার ক্লায়েন্ট কোড ও পাসওয়ার্ড দিন</string>
+    <string name="field_code">ক্লায়েন্ট কোড</string>
+    <string name="field_password">পাসওয়ার্ড</string>
+    <string name="action_login">লগইন করুন</string>
+    <string name="action_logout">লগআউট</string>
+    <string name="action_retry">আবার চেষ্টা করুন</string>
+    <string name="action_unlock">আনলক করুন</string>
+    <string name="action_update">অ্যাপ আপডেট করুন</string>
+    <string name="action_save">সংরক্ষণ করুন</string>
+    <string name="action_cancel">বাতিল</string>
+    <string name="action_close">বন্ধ করুন</string>
+
+    <string name="err_network">সার্ভারের সাথে সংযোগ করা যাচ্ছে না। ইন্টারনেট চেক করে আবার চেষ্টা করুন।</string>
+    <string name="err_unknown">কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="err_invalid">ক্লায়েন্ট কোড বা পাসওয়ার্ড ঠিক নেই।</string>
+    <string name="err_too_many">অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।</string>
+    <string name="err_wrong_current">বর্তমান পাসওয়ার্ড ঠিক নেই।</string>
+    <string name="err_weak">অক্ষর ও সংখ্যা মিলিয়ে শক্ত পাসওয়ার্ড দিন। কোড বা ফোন নম্বর দেওয়া যাবে না।</string>
+
+    <string name="cp_title">নতুন পাসওয়ার্ড দিন</string>
+    <string name="cp_subtitle">নিরাপত্তার জন্য এগিয়ে যাওয়ার আগে পাসওয়ার্ড বদলান।</string>
+    <string name="cp_current">বর্তমান পাসওয়ার্ড</string>
+    <string name="cp_new">নতুন পাসওয়ার্ড</string>
+    <string name="cp_confirm">নতুন পাসওয়ার্ড আবার দিন</string>
+    <string name="cp_rule">কমপক্ষে ৮ অক্ষর, অক্ষর ও সংখ্যা দুটোই থাকতে হবে</string>
+    <string name="cp_mismatch">পাসওয়ার্ড দুটি মিলছে না</string>
+
+    <string name="home_hello">হ্যালো, %1$s</string>
+    <string name="home_code">ক্লায়েন্ট কোড: %1$s</string>
+    <string name="home_package">প্যাকেজ</string>
+    <string name="home_speed_label">স্পিড</string>
+    <string name="home_speed">%1$d / %2$d Mbps</string>
+    <string name="home_status">অবস্থা</string>
+    <string name="status_active">চালু</string>
+    <string name="status_suspended">বন্ধ (সাসপেন্ড)</string>
+    <string name="status_left">সংযোগ বিচ্ছিন্ন</string>
+    <string name="home_online">অনলাইন</string>
+    <string name="home_offline">অফলাইন</string>
+    <string name="home_due">চলতি বিল</string>
+    <string name="home_due_none">কোনো বকেয়া নেই</string>
+    <string name="home_due_date">শেষ তারিখ %1$s</string>
+    <string name="home_expiry">মেয়াদ</string>
+    <string name="home_monthly">মাসিক বিল</string>
+    <string name="home_last_payment">সর্বশেষ পেমেন্ট</string>
+    <string name="home_reseller_note">আপনার সংযোগ আপনার সার্ভিস প্রোভাইডার পরিচালনা করেন।</string>
+
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_lock">ফিঙ্গারপ্রিন্ট / স্ক্রিন লক</string>
+    <string name="settings_lock_desc">অ্যাপ খুলতে আনলক চাইবে</string>
+    <string name="settings_lock_unavailable">আগে ফোনে ফিঙ্গারপ্রিন্ট বা স্ক্রিন লক সেট করুন</string>
+    <string name="settings_support">সাপোর্টে কল করুন</string>
+    <string name="settings_version">ভার্সন %1$s</string>
+
+    <string name="lock_title">অ্যাপ লক করা আছে</string>
+    <string name="lock_prompt">টেক সিটি আনলক করুন</string>
+    <string name="lock_prompt_sub">আপনি নিজে তা যাচাই করুন</string>
+
+    <string name="maint_title">রক্ষণাবেক্ষণ চলছে</string>
+    <string name="update_title">আপডেট প্রয়োজন</string>
+    <string name="update_desc">চালিয়ে যেতে অ্যাপটি আপডেট করুন।</string>
+
+    <string name="nav_home">হোম</string>
+    <string name="nav_bills">বিল</string>
+    <string name="nav_usage">ব্যবহার</string>
+    <string name="nav_support">সাপোর্ট</string>
+    <string name="nav_more">আরও</string>
+    <string name="action_send">পাঠান</string>
+    <string name="action_more">আরও দেখুন</string>
+    <string name="action_ok">ঠিক আছে</string>
+
+    <string name="home_pay_now">এখনই পরিশোধ করুন</string>
+    <string name="bills_title">বিল</string>
+    <string name="tab_bills">বিল</string>
+    <string name="tab_payments">পেমেন্ট</string>
+    <string name="bills_total_due">মোট বকেয়া</string>
+    <string name="bills_empty">এখনো কোনো বিল নেই</string>
+    <string name="payments_empty">এখনো কোনো পেমেন্ট নেই</string>
+    <string name="bill_status_paid">পরিশোধিত</string>
+    <string name="bill_status_unpaid">অপরিশোধিত</string>
+    <string name="bill_status_partial">আংশিক</string>
+    <string name="bill_overdue">মেয়াদ পেরিয়েছে</string>
+    <string name="bill_amount">বিলের পরিমাণ</string>
+    <string name="bill_paid_amount">পরিশোধ হয়েছে</string>
+    <string name="bill_discount">ছাড়</string>
+    <string name="bill_due_date">শেষ তারিখ</string>
+    <string name="bill_payments">পেমেন্টসমূহ</string>
+
+    <string name="pay_now">%1$s পরিশোধ করুন</string>
+    <string name="pay_choose">পেমেন্ট মাধ্যম বাছুন</string>
+    <string name="pay_bkash">বিকাশে পেমেন্ট করুন</string>
+    <string name="pay_nagad">নগদে পেমেন্ট করুন</string>
+    <string name="pay_none">এই মুহূর্তে অনলাইন পেমেন্ট বন্ধ আছে। কালেক্টর বা অফিসে পেমেন্ট করুন।</string>
+    <string name="pay_starting">পেমেন্ট শুরু হচ্ছে…</string>
+    <string name="pay_in_browser">ব্রাউজারে পেমেন্ট সম্পন্ন করে অ্যাপে ফিরে আসুন।</string>
+    <string name="pay_checking">আপনার পেমেন্ট যাচাই হচ্ছে…</string>
+    <string name="pay_success">পেমেন্ট সফল হয়েছে</string>
+    <string name="pay_failed">পেমেন্ট হয়নি</string>
+    <string name="pay_pending">পেমেন্ট এখনো নিশ্চিত হয়নি</string>
+    <string name="pay_pending_desc">টাকা কেটে থাকলে এক মিনিট অপেক্ষা করে আবার চেক করুন। না হলে সাপোর্টে জানান।</string>
+    <string name="pay_check_again">আবার চেক করুন</string>
+    <string name="pay_trx">TrxID: %1$s</string>
+
+    <string name="err_gateway">পেমেন্ট শুরু করা যায়নি। কিছুক্ষণ পরে আবার চেষ্টা করুন।</string>
+    <string name="err_gateway_disabled">এই পেমেন্ট মাধ্যম এখন চালু নেই।</string>
+    <string name="err_already_paid">এই বিল আগেই পরিশোধ হয়েছে।</string>
+    <string name="err_not_allowed">আপনার সংযোগের জন্য এটি প্রযোজ্য নয়।</string>
+    <string name="err_too_many_open">আপনার ৩টি টিকেট আগে থেকেই খোলা আছে। সেগুলো সমাধান হলে নতুন টিকেট খুলুন।</string>
+    <string name="err_ticket_closed">এই টিকেট বন্ধ। নতুন টিকেট খুলুন।</string>
+
+    <string name="usage_title">ব্যবহার</string>
+    <string name="usage_month">এই মাস</string>
+    <string name="usage_download">ডাউনলোড</string>
+    <string name="usage_upload">আপলোড</string>
+    <string name="usage_last_days">গত %1$d দিন</string>
+    <string name="usage_online_since">%1$s থেকে অনলাইন</string>
+    <string name="usage_offline">এই মুহূর্তে সংযুক্ত নন</string>
+    <string name="usage_ip">আইপি অ্যাড্রেস</string>
+    <string name="usage_note">ব্যবহারের হিসাব রাউটারের কাউন্টার থেকে আনুমানিক।</string>
+
+    <string name="support_title">সাপোর্ট</string>
+    <string name="ticket_new">নতুন টিকেট</string>
+    <string name="ticket_empty">এখনো কোনো টিকেট নেই। সমস্যা জানাতে নতুন টিকেট চাপুন।</string>
+    <string name="ticket_subject">বিষয়</string>
+    <string name="ticket_description">সমস্যার বিবরণ</string>
+    <string name="ticket_category_none">ক্যাটাগরি বাছুন (ঐচ্ছিক)</string>
+    <string name="ticket_submit">জমা দিন</string>
+    <string name="ticket_reply_hint">বার্তা লিখুন…</string>
+    <string name="ticket_status_open">খোলা</string>
+    <string name="ticket_status_in_progress">চলছে</string>
+    <string name="ticket_status_resolved">সমাধান হয়েছে</string>
+    <string name="ticket_status_closed">বন্ধ</string>
+    <string name="ticket_resolution">সমাধান</string>
+    <string name="ticket_closed_note">এই টিকেট বন্ধ।</string>
+    <string name="ticket_no">টিকেট %1$s</string>
+    <string name="ticket_tech">টেকনিশিয়ান</string>
+    <string name="ticket_tech_pending">শীঘ্রই টেকনিশিয়ান নির্ধারণ করা হবে</string>
+
+    <string name="exit_title">অ্যাপ থেকে বের হবেন?</string>
+    <string name="exit_desc">আপনি কি টেক সিটি কমিউনিকেশনস অ্যাপ বন্ধ করতে চান?</string>
+    <string name="action_exit">বের হন</string>
+
+    <string name="assigned_tech_title">নির্ধারিত টেকনিশিয়ান</string>
+    <string name="tech_call">টেকনিশিয়ানকে কল করুন</string>
+    <string name="feedback_title">স্টার রেটিং ও মতামত</string>
+    <string name="feedback_comment_hint">আপনার মতামত বা পরামর্শ লিখুন…</string>
+    <string name="feedback_submit">রেটিং জমা দিন</string>
+    <string name="feedback_thanks">আপনার রেটিং ও মতামতের জন্য ধন্যবাদ!</string>
+
+    <string name="referral_title">রেফারেল ও রিওয়ার্ড</string>
+    <string name="referral_sub">ইনভাইট ও ক্রেডিট</string>
+    <string name="referral_balance">রিওয়ার্ড ব্যালেন্স</string>
+    <string name="referral_code">আপনার রেফারেল কোড</string>
+    <string name="referral_share">কোড শেয়ার করুন</string>
+    <string name="referral_apply_hint">বন্ধুর রেফারেল কোড লিখুন</string>
+    <string name="referral_apply_btn">কোড প্রয়োগ করুন</string>
+    <string name="referral_redeem_btn">রিওয়ার্ড বিলে সমন্বয় করুন</string>
+    <string name="referral_leaderboard">শীর্ষ রেফারার</string>
+
+    <string name="packages_title">প্যাকেজ ও পরিবর্তন</string>
+    <string name="packages_sub">প্যাকেজ বদলান</string>
+    <string name="pkg_request_btn">আবেদন করুন</string>
+    <string name="pkg_note_hint">অ্যাডমিনের জন্য নোট (ঐচ্ছিক)…</string>
+
+    <string name="speed_ping_title">পিং ও স্পিড টেস্ট</string>
+    <string name="run_ping_all">পিং টেস্ট চালান</string>
+    <string name="run_speed_test">স্পিড টেস্ট চালান</string>
+
+    <string name="router_control_title">আমার রাউটার ও অ্যাডমিন অ্যাক্সেস</string>
+    <string name="router_sub">ওয়াই-ফাই ও রিমোট অ্যাক্সেস</string>
+    <string name="router_admin_on">অ্যাডমিন চালু</string>
+    <string name="router_admin_off">অ্যাডমিন বন্ধ</string>
+    <string name="router_wifi_ssid">ওয়াই-ফাই SSID</string>
+    <string name="router_wifi_pass">নতুন ওয়াই-ফাই পাসওয়ার্ড (ঐচ্ছিক)</string>
+    <string name="router_reboot">রাউটার রিবুট করুন</string>
+    <string name="router_wifi_save">ওয়াই-ফাই সেটিংস সেভ করুন</string>
+    <string name="router_admin_toggle">অ্যাপের মাধ্যমে অ্যাডমিন রিমোট অ্যাক্সেস চালু</string>
+
+    <string name="server_status_title">লাইভ সার্ভার</string>
+    <string name="expiry_alert_title">মেয়াদ শেষ হওয়ার সতর্কতা</string>
+    <string name="expiry_alert_1day">আপনার সংযোগের মেয়াদ ১ দিন (%1$s) বাকি আছে। সংযোগ সচল রাখতে বিল পরিশোধ করুন।</string>
+    <string name="admin_push_title">নোটিশ</string>
+</resources>
