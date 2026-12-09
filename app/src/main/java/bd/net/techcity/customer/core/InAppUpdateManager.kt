@@ -10,6 +10,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import org.json.JSONObject
 import java.io.File
 import java.io.FileOutputStream
 import java.security.MessageDigest
@@ -31,6 +32,79 @@ sealed interface UpdateState {
     data class Downloading(val progressPct: Int) : UpdateState
     data class ReadyToInstall(val apkFile: File) : UpdateState
     data class Error(val message: String) : UpdateState
+}
+
+suspend fun fetchLatestGitHubRelease(
+    client: OkHttpClient = OkHttpClient(),
+    ownerRepo: String = "taukir161044-cmyk/techcity-customer-app",
+): Result<ReleaseInfo> = withContext(Dispatchers.IO) {
+    try {
+        val request = Request.Builder()
+            .url("https://api.github.com/repos/$ownerRepo/releases/latest")
+            .header("Accept", "application/vnd.github+json")
+            .build()
+
+        client.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) {
+                return@withContext Result.failure(
+                    IllegalStateException("GitHub API error: HTTP ${response.code}")
+                )
+            }
+            val bodyStr = response.body?.string().orEmpty()
+            val json = JSONObject(bodyStr)
+            val tagName = json.optString("tag_name").removePrefix("v")
+            val notes = json.optString("body").takeIf { it.isNotBlank() }
+            val assets = json.optJSONArray("assets")
+
+            var apkUrl: String? = null
+            var sha256Url: String? = null
+
+            if (assets != null) {
+                for (i in 0 until assets.length()) {
+                    val asset = assets.getJSONObject(i)
+                    val name = asset.optString("name")
+                    val dlUrl = asset.optString("browser_download_url")
+                    if (name.endsWith(".apk", ignoreCase = true)) {
+                        apkUrl = dlUrl
+                    } else if (name.endsWith(".sha256", ignoreCase = true)) {
+                        sha256Url = dlUrl
+                    }
+                }
+            }
+
+            if (apkUrl.isNullOrBlank()) {
+                return@withContext Result.failure(IllegalStateException("No APK asset found in release"))
+            }
+
+            val expectedSha256 = sha256Url?.let { hashUrl ->
+                val hashReq = Request.Builder().url(hashUrl).build()
+                client.newCall(hashReq).execute().use { hRes ->
+                    if (hRes.isSuccessful) {
+                        hRes.body?.string()?.trim()?.split(Regex("\\s+"))?.firstOrNull()
+                    } else {
+                        null
+                    }
+                }
+            }
+
+            val parsedVersionCode = tagName.split(".")
+                .mapNotNull { it.toIntOrNull() }
+                .fold(0) { acc, part -> acc * 100 + part }
+                .takeIf { it > 0 } ?: 1
+
+            Result.success(
+                ReleaseInfo(
+                    versionCode = parsedVersionCode,
+                    versionName = tagName.ifBlank { "latest" },
+                    apkUrl = apkUrl,
+                    sha256Hex = expectedSha256,
+                    notes = notes,
+                )
+            )
+        }
+    } catch (e: Exception) {
+        Result.failure(e)
+    }
 }
 
 class InAppUpdateManager(
